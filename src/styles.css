@@ -1,0 +1,81 @@
+@import "tailwindcss" source("../");
+
+:root {
+  --page-bg: #f4f0e8;
+  --ink: #20231f;
+  --charcoal: #34362f;
+  --muted: #66695f;
+  --line: #ddd5c8;
+  --panel-soft: #eee8dc;
+  --accent: #876345;
+  --accent-dark: #65462e;
+  --sage: #cbd9a6;
+  --footer-bg: #252820;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply m-0;
+  background: var(--page-bg);
+  font-family: "Aptos", "Avenir Next", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
+    monospace;
+}
+
+a,
+button {
+  cursor: pointer;
+}
+
+.texture-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(rgba(32, 35, 31, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(32, 35, 31, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 82% 18%, rgba(203, 217, 166, 0.68), transparent 25rem);
+  background-size: 4rem 4rem, 4rem 4rem, auto;
+}
+
+.dashboard-shell {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 2rem 5rem rgba(32, 35, 31, 0.14);
+  backdrop-filter: blur(18px);
+}
+
+.dashboard-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 0.35rem;
+  background: linear-gradient(90deg, var(--accent), var(--sage), var(--ink));
+}
+
+.feature-card:nth-child(2),
+.feature-card:nth-child(4) {
+  transform: translateY(2rem);
+}
+
+@media (max-width: 767px) {
+  .feature-card:nth-child(2),
+  .feature-card:nth-child(4) {
+    transform: none;
+  }
+}
